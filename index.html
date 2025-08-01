@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR & Barcode Master | Generate & Scan Codes</title>
+    <meta name="description" content="Generate custom QR codes, barcodes and scan any code instantly with our advanced web-based tool.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-barcode"></i>
+                <h1>QR & Barcode Master</h1>
+            </div>
+            <p class="tagline">Generate & Scan QR Codes & Barcodes - All in One Tool</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="generate">Generate</button>
+            <button class="tab-btn" data-tab="scan">Scan</button>
+        </div>
+
+        <div class="tab-content active" id="generate-tab">
+            <div class="type-selector">
+                <button class="type-btn active" data-type="qr">QR Code</button>
+                <button class="type-btn" data-type="barcode">Barcode</button>
+            </div>
+
+            <div class="generator-content">
+                <!-- QR Code Generator -->
+                <div class="generator-container active" id="qr-generator">
+                    <div class="generator-form">
+                        <h2 class="section-title"><i class="fas fa-qrcode"></i> QR Code Generator</h2>
+                        <div class="form-group">
+                            <label for="qr-content">Content to encode:</label>
+                            <textarea id="qr-content" placeholder="Enter URL, text, or other content"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="qr-size">Size:</label>
+                            <select id="qr-size">
+                                <option value="100">100x100</option>
+                                <option value="200" selected>200x200</option>
+                                <option value="300">300x300</option>
+                                <option value="400">400x400</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="qr-color">Color:</label>
+                            <input type="color" id="qr-color" value="#000000">
+                        </div>
+                        <div class="form-group">
+                            <label for="qr-bg">Background:</label>
+                            <input type="color" id="qr-bg" value="#ffffff">
+                        </div>
+                        <button id="generate-qr-btn" class="btn btn-primary">
+                            <i class="fas fa-magic"></i> Generate QR Code
+                        </button>
+                    </div>
+
+                    <div class="generator-result">
+                        <h2 class="section-title"><i class="fas fa-image"></i> Generated QR Code</h2>
+                        <div class="qr-code-container">
+                            <canvas id="qr-canvas"></canvas>
+                            <div class="placeholder" id="qr-placeholder">
+                                <i class="fas fa-qrcode"></i>
+                                <p>Your QR code will appear here</p>
+                            </div>
+                        </div>
+                        <div class="download-options">
+                            <button id="download-qr-png" class="btn btn-secondary" disabled>
+                                <i class="fas fa-download"></i> Download PNG
+                            </button>
+                            <button id="download-qr-svg" class="btn btn-secondary" disabled>
+                                <i class="fas fa-download"></i> Download SVG
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Barcode Generator -->
+                <div class="generator-container" id="barcode-generator">
+                    <div class="generator-form">
+                        <h2 class="section-title"><i class="fas fa-barcode"></i> Barcode Generator</h2>
+                        <div class="form-group">
+                            <label for="barcode-content">Content to encode:</label>
+                            <input type="text" id="barcode-content" placeholder="Enter numbers or text">
+                        </div>
+                        <div class="form-group">
+                            <label for="barcode-type">Barcode Type:</label>
+                            <select id="barcode-type">
+                                <option value="CODE128">CODE128 (General purpose)</option>
+                                <option value="EAN13">EAN13 (Product codes)</option>
+                                <option value="UPC">UPC (Product codes)</option>
+                                <option value="CODE39">CODE39 (Alphanumeric)</option>
+                                <option value="ITF14">ITF14 (Shipping)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="barcode-width">Width:</label>
+                            <input type="range" id="barcode-width" min="1" max="5" value="2" step="0.5">
+                            <span id="width-value">2</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="barcode-height">Height:</label>
+                            <input type="range" id="barcode-height" min="20" max="200" value="100">
+                            <span id="height-value">100</span>px
+                        </div>
+                        <div class="form-group">
+                            <label for="barcode-color">Color:</label>
+                            <input type="color" id="barcode-color" value="#000000">
+                        </div>
+                        <div class="form-group">
+                            <label for="barcode-bg">Background:</label>
+                            <input type="color" id="barcode-bg" value="#ffffff">
+                        </div>
+                        <button id="generate-barcode-btn" class="btn btn-primary">
+                            <i class="fas fa-magic"></i> Generate Barcode
+                        </button>
+                    </div>
+
+                    <div class="generator-result">
+                        <h2 class="section-title"><i class="fas fa-image"></i> Generated Barcode</h2>
+                        <div class="barcode-container">
+                            <canvas id="barcode-canvas"></canvas>
+                            <div class="placeholder" id="barcode-placeholder">
+                                <i class="fas fa-barcode"></i>
+                                <p>Your barcode will appear here</p>
+                            </div>
+                        </div>
+                        <div class="download-options">
+                            <button id="download-barcode-png" class="btn btn-secondary" disabled>
+                                <i class="fas fa-download"></i> Download PNG
+                            </button>
+                            <button id="download-barcode-jpg" class="btn btn-secondary" disabled>
+                                <i class="fas fa-download"></i> Download JPG
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-content" id="scan-tab">
+            <div class="scanner-container">
+                <div class="scanner-section">
+                    <h2 class="section-title"><i class="fas fa-camera"></i> Code Scanner</h2>
+                    <div class="video-container">
+                        <video id="video" playsinline></video>
+                        <div class="scan-box"></div>
+                        <div class="loading hidden">
+                            <div class="spinner"></div>
+                            <p>Initializing scanner...</p>
+                        </div>
+                    </div>
+                    <div class="controls">
+                        <button id="startButton" class="btn btn-primary">
+                            <i class="fas fa-play"></i> Start Scan
+                        </button>
+                        <button id="stopButton" class="btn btn-secondary" disabled>
+                            <i class="fas fa-stop"></i> Stop
+                        </button>
+                    </div>
+                </div>
+
+                <div class="result-section">
+                    <h2 class="section-title"><i class="fas fa-search"></i> Scan Results</h2>
+                    <div class="result-content empty" id="resultContainer">
+                        <i class="fas fa-barcode"></i>
+                        <p>Scan result will appear here</p>
+                    </div>
+                    <div class="scan-type hidden" id="scanType">
+                        <span class="badge" id="codeTypeBadge">QR Code</span>
+                    </div>
+                    <div class="url-action hidden" id="urlAction">
+                        <button id="openUrl" class="btn btn-primary">
+                            <i class="fas fa-external-link-alt"></i> Open URL
+                        </button>
+                    </div>
+                    <div class="result-actions">
+                        <button id="copyButton" class="btn btn-secondary" disabled>
+                            <i class="far fa-copy"></i> Copy
+                        </button>
+                        <button id="clearButton" class="btn btn-secondary" disabled>
+                            <i class="fas fa-trash-alt"></i> Clear
+                        </button>
+                    </div>
+
+                    <div class="history-section">
+                        <h3><i class="fas fa-history"></i> Scan History</h3>
+                        <div id="historyList"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <h3 class="feature-title">Instant Processing</h3>
+                <p class="feature-desc">Generate and scan codes in milliseconds with our optimized algorithms.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-lock"></i>
+                </div>
+                <h3 class="feature-title">Privacy First</h3>
+                <p class="feature-desc">All processing happens in your browser. We never store your data.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-qrcode"></i>
+                    <i class="fas fa-barcode"></i>
+                </div>
+                <h3 class="feature-title">Multiple Formats</h3>
+                <p class="feature-desc">Supports QR codes and various barcode formats for all needs.</p>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2023 QR & Barcode Master. All rights reserved. | <a href="#" style="color: var(--primary-color);">Privacy Policy</a> | <a href="#" style="color: var(--primary-color);">Terms of Service</a></p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/quagga@0.12.1/dist/quagga.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
